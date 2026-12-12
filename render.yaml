@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: phone-pos-api-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: JWT_SIGNING_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: phone-pos-api-demo.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: phone-pos-demo-db
+          property: connectionString
+
+databases:
+  - name: phone-pos-demo-db
+    databaseName: phone_pos_demo
+    user: phone_pos_demo
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+    ipAllowList: []
